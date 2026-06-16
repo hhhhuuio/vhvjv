@@ -347,10 +347,12 @@ class ToneMappingApp:
             
             self.set_progress(100)
             self.set_status(f"完成！保存至 {out_path}")
-            self.root.after(0, lambda: messagebox.showinfo("成功", f"映射图已生成:\n{out_path}"))
+            out_path_final = out_path
+            self.root.after(0, lambda p=out_path_final: messagebox.showinfo("成功", f"映射图已生成:\n{p}"))
         except Exception as e:
             self.set_progress(0)
-            self.set_status("出错")
+            error_msg = str(e)
+            self.root.after(0, lambda msg=error_msg: messagebox.showerror("错误", msg))
             self.root.after(0, lambda: messagebox.showerror("错误", str(e)))
 
 if __name__ == "__main__":
